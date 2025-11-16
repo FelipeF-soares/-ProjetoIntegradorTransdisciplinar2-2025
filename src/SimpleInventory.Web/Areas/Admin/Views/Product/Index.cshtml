@@ -1,0 +1,105 @@
+﻿@model List<ProductResponse>
+@{
+    var tag = "#";
+    var modal = "Modal";
+}
+
+<div class="container">
+    @if(Model.Any()){
+        <div class="card">
+            <div class="card-header">
+                <div class="row pt-4">
+                    <div class="col-10">
+                        <h1 class="text-center">
+                            Lista de Produtos
+                        </h1>
+                    </div>
+                    <div class="col-2 text-center">
+                        <a class="btn btn-primary btn-sm " asp-area="Admin" asp-controller="Product" asp-action="Create" role="button"><i class="bi bi-plus-circle"></i> Adicionar</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card-group">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">
+                                <div class="text-center">
+                                    <a class="btn btn-outline-secondary btn-sm" data-bs-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+                                        <i class="bi bi-eye"></i> Imagem
+                                    </a>
+                                </div>
+                            </th>
+                            <th scope="col">Nome</th>
+                            <th scope="col">Quantidade</th>
+                            <th scope="col">Valor</th>
+                            <th scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach(var product in Model)
+                        {
+                            <tr>
+                                <th>
+                                    <div class="collapse text-center" id="collapseExample">
+                                        <img src="@product.PhotoPath" alt="@product.Name" width="150" />
+                                    </div>
+                                </th>
+                                
+                                <td>@product.Name</td>
+                                <td>@product.Quantity</td>
+                                <td>@product.Price.ToString("c")</td>
+                                <td>
+                                    <div  class="btn-group" role="group" aria-label="Basic mixed styles example">
+                                        <button 
+                                                class="btn btn-danger"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="@tag@modal@product.Id">
+                                            <i class="bi bi-trash"></i>
+                                         </button>
+                                        <a asp-area="Admin" asp-controller="Product" asp-action="Update" asp-route-id="@product.Id" class="btn btn-warning" data-bs-toggle="tooltip" data-bs-placement="top"
+                                                data-bs-custom-class="custom-tooltip"
+                                                data-bs-title="Atualizar">
+                                            <i class="bi bi-recycle"></i>
+                                          </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- Modal -->
+                            <div class="modal fade" id="@modal@product.Id" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h1 class="modal-title fs-5" id="exampleModalLabel">Excluir Produto</h1>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <h1>ATENÇÃO!!!!</h1>
+                                            <p>Tem certeza que deseja excluir o produto <b>@product.Name </b>?</p>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Voltar</button>
+                                            <a asp-area="Admin" asp-controller="Product" asp-action="Delete" asp-route-id="@product.Id" type="button" class="btn btn-secondary">Excluir</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card">
+            <div class="card-body text-center">
+                <h1>Lista de Produtos Vazia.</h1>
+            </div>
+            <div class="col-2 text-center mb-5">
+                <a class="btn btn-light btn-sm " asp-area="Admin" asp-controller="Product" asp-action="Create" role="button"><i class="bi bi-plus-circle"></i> Adicionar</a>
+            </div>
+        </div>
+    }
+</div>
+

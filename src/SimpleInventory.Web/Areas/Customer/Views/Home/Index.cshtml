@@ -1,0 +1,22 @@
+﻿@model List<ProductResponse>
+
+<div class="container">
+    <div class="row justify-content-between">
+    @foreach (var product in Model)
+    {
+            <div class="col-lg-4 col-md-1 mb-2">
+                <div class="card" style="width: 18rem;">
+                    <img src="@product.PhotoPath" width="10px" class="card-img-top" alt="@product.Name">
+                    <div class="card-body">
+                        <h5 class="card-title">@product.Name</h5>
+                        <p class="card-text">
+                            <b>Preço: </b>@product.Price.ToString("c")<br />
+                            <b>Quantidade em estoque: </b>@product.Quantity<br />
+                            <b>Descrição: </b>@product.Description<br/>
+                        </p>
+                    </div>
+                </div>
+            </div>
+    }
+    </div>
+</div>

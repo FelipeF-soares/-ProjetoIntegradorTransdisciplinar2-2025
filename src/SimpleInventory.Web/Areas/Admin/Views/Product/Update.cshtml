@@ -1,0 +1,54 @@
+﻿@model ProductUpdate  
+
+
+<div class="container">
+    <div class="d-flex justify-content-center">
+        <div class="card" style="width: 58rem;">
+            <div class="card-header text-center">
+                <h1>Atualizar Cupcake</h1>
+            </div>
+            <img src="@Model.PhotoPath" class="card-img-top mx-auto d-block" style="width: 12rem;" alt="@Model.Name">
+            <div class="card-body">
+                <form asp-area="Admin" asp-controller="Product" asp-action="Update" form method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <input asp-for="@Model.Id" hidden />
+                    <input asp-for="@Model.PhotoPath" hidden />
+                    <div class="mb-3">
+                        <label asp-for="@Model.Name" class="form-label"></label>
+                        <input asp-for="@Model.Name" class="form-control" placeholder="">
+                        <span asp-validation-for="@Model.Name" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="@Model.Quantity" class="form-label"></label>
+                        <input asp-for="@Model.Quantity" class="form-control" placeholder="" type="number" step="1" min="0">
+                        <span asp-validation-for="@Model.Quantity" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="@Model.Price" class="form-label"></label>
+                        <input asp-for="@Model.Price" class="form-control" placeholder="" type="number" step="0.01" min="0">
+                        <span asp-validation-for="@Model.Price" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label"></label>
+                        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="@Model.Photo" class="form-label"></label>
+                        <input asp-for="@Model.Photo" class="form-control" type="file" id="formFile" accept=".jpg,.jpeg,.png">
+                        <span asp-validation-for="@Model.Photo" class="text-danger"></span>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <a asp-area="Admin" asp-controller="Product" asp-action="Index" class="btn btn-primary form-control"> Voltar à Lista </a>
+                        </div>
+                        <div class="col-6">
+                            <button type="submit" class="btn btn-success form-control"> Registrar </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+            
+</div>
